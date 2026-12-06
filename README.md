@@ -1,5 +1,8 @@
 # PetFocus
 
+**落地页（WebGL / PWA）：<https://aispin.github.io/petfocus/>**
+
+
 macOS 菜单栏番茄钟：专注时它几乎不存在，休息时用一只动物的影像接管所有屏幕。
 
 ## 安装（Apple Silicon / macOS 13+）
