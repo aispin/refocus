@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# PetFocus 公测安装脚本（ad-hoc 签名，不经 App Store）
+# Refocus 公测安装脚本（ad-hoc 签名，不经 App Store）
 set -euo pipefail
 
-BASE="${PETFOCUS_BASE_URL:-https://aispin.github.io/petfocus/releases}"
+# 兼容改名前的环境变量，方便老脚本继续用
+BASE="${REFOCUS_BASE_URL:-${PETFOCUS_BASE_URL:-https://aispin.github.io/refocus/releases}}"
 VERSION=""
 INSTALL_DIR="/Applications"
 LAUNCH=1
@@ -47,7 +48,7 @@ if [[ -z "$ZIP" ]]; then
     echo "无法获取最新版本号（$BASE/latest/VERSION.txt）。"
     exit 1
   fi
-  FILE="PetFocus-${VERSION}-arm64.zip"
+  FILE="Refocus-${VERSION}-arm64.zip"
   URL="$BASE/${VERSION}/${FILE}"
   echo "==> 下载 $URL"
   curl -fL --retry 3 --retry-delay 2 -o "$TMP/$FILE" "$URL"
@@ -62,24 +63,32 @@ fi
 
 echo "==> 解压"
 ditto -x -k "$ZIP" "$TMP/unpack"
-APP="$TMP/unpack/PetFocus.app"
-[[ -d "$APP" ]] || { echo "安装包内没有 PetFocus.app"; exit 1; }
+APP="$TMP/unpack/Refocus.app"
+[[ -d "$APP" ]] || { echo "安装包内没有 Refocus.app"; exit 1; }
 
 echo "==> 签名校验"
 codesign --verify --deep --strict "$APP" || { echo "签名校验失败"; exit 1; }
 
-TARGET="$INSTALL_DIR/PetFocus.app"
+TARGET="$INSTALL_DIR/Refocus.app"
 mkdir -p "$INSTALL_DIR" 2>/dev/null || true
 if [[ ! -w "$INSTALL_DIR" ]]; then
   INSTALL_DIR="$HOME/Applications"
-  TARGET="$INSTALL_DIR/PetFocus.app"
+  TARGET="$INSTALL_DIR/Refocus.app"
   echo "==> $INSTALL_DIR 不可写，改为 $TARGET"
 fi
 
-pkill -x PetFocus 2>/dev/null || true
+pkill -x Refocus 2>/dev/null || true
 rm -rf "$TARGET"
 ditto "$APP" "$TARGET"
 xattr -dr com.apple.quarantine "$TARGET" 2>/dev/null || true
+
+# 改名前的安装不会被覆盖，提醒一句而不是擅自删用户的 App
+for old in "$INSTALL_DIR/PetFocus.app" "/Applications/PetFocus.app"; do
+  if [[ -d "$old" ]]; then
+    echo "==> 发现旧版 $old（改名前的安装），确认不再需要可手动删除"
+    break
+  fi
+done
 
 echo "==> 已安装到 $TARGET"
 if [[ "$LAUNCH" -eq 1 ]]; then

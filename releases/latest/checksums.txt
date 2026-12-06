@@ -1,1 +1,1 @@
-80e8f4df3f36b5ed4db0367cf3a8e2af538f09cb90502aad907adf37feb7cdbf  PetFocus-0.6.2-arm64.zip
+9afbe04ca5a9690fde06b8307005af962ada362cd07167d5286cc9fbf61932dc  Refocus-0.7.0-arm64.zip

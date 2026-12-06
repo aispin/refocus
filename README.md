@@ -35,6 +35,6 @@ xattr -dr com.apple.quarantine /Applications/PetFocus.app
 
 ## 状态
 
-0.6.2 公测。未上架 App Store，不需要账号，不采集使用数据。
+0.7.0 公测。未上架 App Store，不需要账号，不采集使用数据。
 
 源码仓库为私有；问题与反馈请在本仓库开 Issue。
