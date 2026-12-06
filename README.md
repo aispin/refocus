@@ -15,7 +15,7 @@ curl -fsSL https://aispin.github.io/petfocus/releases/latest/install.sh | bash
 xattr -dr com.apple.quarantine /Applications/PetFocus.app
 ```
 
-手动下载：[`releases/0.5.0/PetFocus-0.5.0-arm64.zip`](releases/0.5.0/PetFocus-0.5.0-arm64.zip)
+手动下载：[`releases/0.5.1/PetFocus-0.5.1-arm64.zip`](releases/0.5.1/PetFocus-0.5.1-arm64.zip)
 
 ## 它做什么
 
@@ -32,6 +32,6 @@ xattr -dr com.apple.quarantine /Applications/PetFocus.app
 
 ## 状态
 
-0.5.0 公测。未上架 App Store，不需要账号，不采集使用数据。
+0.5.1 公测。未上架 App Store，不需要账号，不采集使用数据。
 
 源码仓库为私有；问题与反馈请在本仓库开 Issue。
