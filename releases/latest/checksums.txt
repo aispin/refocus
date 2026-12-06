@@ -1,1 +1,1 @@
-3aecdb1d339915a4e3858dce773b0f082888e4bc6ea01108f8fa18262629beb9  PetFocus-0.4.1-arm64.zip
+376268ee0b03facf5db381bb3a3b62229f6f5bb15e22cdfa0782bcaa8a8ca37e  PetFocus-0.4.2-arm64.zip
