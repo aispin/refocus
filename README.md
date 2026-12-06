@@ -15,7 +15,7 @@ curl -fsSL https://aispin.github.io/petfocus/releases/latest/install.sh | bash
 xattr -dr com.apple.quarantine /Applications/PetFocus.app
 ```
 
-手动下载：[`releases/0.3.1/PetFocus-0.3.1-arm64.zip`](releases/0.3.1/PetFocus-0.3.1-arm64.zip)
+手动下载：[`releases/0.3.2/PetFocus-0.3.2-arm64.zip`](releases/0.3.2/PetFocus-0.3.2-arm64.zip)
 
 ## 它做什么
 
@@ -24,7 +24,7 @@ xattr -dr com.apple.quarantine /Applications/PetFocus.app
 - 标准档需按住 3 秒才能结束休息；严格档需要 4 位密码
 - 二十四节气：应时短语 + 雨/花/萤/叶/雪粒子层
 - 专注期网站拦截（hosts 标记块，休息/退出自动还原）
-- 今日统计、近 7 天趋势、本地存储
+- 统计：今日指标、近 7 / 30 天趋势、CSV 导出，本地存储
 
 ## 宠物包
 
@@ -32,6 +32,6 @@ xattr -dr com.apple.quarantine /Applications/PetFocus.app
 
 ## 状态
 
-0.3.1 公测。未上架 App Store，不需要账号，不采集使用数据。
+0.3.2 公测。未上架 App Store，不需要账号，不采集使用数据。
 
 源码仓库为私有；问题与反馈请在本仓库开 Issue。
